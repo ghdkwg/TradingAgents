@@ -153,6 +153,11 @@ export OPENROUTER_API_KEY=...      # OpenRouter
 export ALPHA_VANTAGE_API_KEY=...   # Alpha Vantage
 ```
 
+Reddit sentiment fetching first uses the existing anonymous JSON fetcher, then
+falls back to keyless Reddit search RSS from a separate `reddit_rss.py` module
+when JSON returns no posts. RSS keeps Reddit available without API keys, but it
+does not include score/comment engagement metadata.
+
 For enterprise providers (e.g. Azure OpenAI, AWS Bedrock), copy `.env.enterprise.example` to `.env.enterprise` and fill in your credentials.
 
 For local models, configure Ollama with `llm_provider: "ollama"`. The default endpoint is `http://localhost:11434/v1`; set `OLLAMA_BASE_URL` to point at a remote `ollama-serve`. Pull models with `ollama pull <name>`, and pick "Custom model ID" in the CLI for any model not listed by default.

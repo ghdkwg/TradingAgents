@@ -229,7 +229,10 @@ class OpenAIClient(BaseLLMClient):
 
         # Native OpenAI: use Responses API for consistent behavior across
         # all model families. Third-party providers use Chat Completions.
-        if self.provider == "openai":
+        use_responses_api = os.environ.get(
+            "TRADINGAGENTS_OPENAI_USE_RESPONSES_API", "true"
+        ).lower() not in ("false", "0", "no", "off")
+        if self.provider == "openai" and use_responses_api:
             llm_kwargs["use_responses_api"] = True
 
         # Provider-specific quirks live in their own subclasses so the

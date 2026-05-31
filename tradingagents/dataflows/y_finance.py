@@ -18,8 +18,11 @@ def get_YFin_data_online(
     # Create ticker object
     ticker = yf.Ticker(symbol.upper())
 
-    # Fetch historical data for the specified date range
-    data = yf_retry(lambda: ticker.history(start=start_date, end=end_date))
+    # yfinance treats `end` as exclusive; include the requested end date.
+    inclusive_end = (
+        datetime.strptime(end_date, "%Y-%m-%d") + relativedelta(days=1)
+    ).strftime("%Y-%m-%d")
+    data = yf_retry(lambda: ticker.history(start=start_date, end=inclusive_end))
 
     # Check if data is empty
     if data.empty:
